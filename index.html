@@ -116,38 +116,62 @@
     .card {
       position: relative;
       z-index: 1;
-      max-width: 22ch;
+      max-width: 34ch;
       padding: clamp(1.8rem, 5vw, 3.25rem);
       text-align: center;
-      border: 1px solid rgba(255, 255, 255, .2);
+      border: 1px solid rgba(255, 255, 255, .22);
       border-radius: 28px;
-      background: rgba(12, 8, 32, .58);
+      background: rgba(12, 8, 32, .62);
       backdrop-filter: blur(16px) saturate(140%);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
       box-shadow:
         0 24px 80px rgba(0, 0, 0, .45),
-        inset 0 1px 0 rgba(255, 255, 255, .16);
+        inset 0 1px 0 rgba(255, 255, 255, .18);
+      isolation: isolate;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      z-index: -1;
+      border-radius: inherit;
+      background: conic-gradient(
+        from 0deg,
+        var(--pink), var(--cyan), var(--lime), var(--orange), var(--purple), var(--pink)
+      );
+      filter: blur(24px) saturate(150%);
+      opacity: .55;
+      animation: spin 12s linear infinite;
+      pointer-events: none;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2.2rem, 7vw, 4.75rem);
-      line-height: 1.02;
-      letter-spacing: -.045em;
-      font-weight: 850;
-      background: linear-gradient(100deg, var(--cyan), var(--ink) 42%, var(--pink) 78%, var(--lime));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      font-size: clamp(2.1rem, 6.6vw, 4.5rem);
+      line-height: 1.12;
+      letter-spacing: -.018em;
+      font-weight: 900;
+      color: #fff8ff;
+      text-shadow:
+        -3px 0 0 rgba(34, 211, 238, .92),
+        3px 0 0 rgba(255, 60, 172, .92),
+        0 0 12px rgba(255, 255, 255, .78),
+        0 0 30px rgba(123, 47, 247, .95),
+        0 0 60px rgba(184, 255, 92, .42);
       text-wrap: balance;
+      transform-origin: center;
+      animation: hueCycle 8s linear infinite, wobble 4s ease-in-out infinite;
     }
 
     .squiggle {
       display: block;
-      width: min(14rem, 70%);
+      width: min(16rem, 80%);
       height: 1.1rem;
-      margin: 1.25rem auto 0;
+      margin: 1.35rem auto 0;
       color: var(--cyan);
+      filter: drop-shadow(0 0 8px currentColor);
+      animation: hueCycle 5s linear infinite reverse;
     }
 
     @keyframes slide {
@@ -161,8 +185,19 @@
       to { transform: rotate(360deg) scale(1); }
     }
 
+    @keyframes hueCycle {
+      from { filter: hue-rotate(0deg) saturate(1.15); }
+      to { filter: hue-rotate(360deg) saturate(1.45); }
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: translateY(0) rotate(-.35deg) scale(1); }
+      50% { transform: translateY(-2px) rotate(.35deg) scale(1.012); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .aurora, .wave { animation: none; }
+      .aurora, .wave, .card::before, h1, .squiggle { animation: none; }
+      h1, .squiggle { filter: none; }
     }
   </style>
 </head>
