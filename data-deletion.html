@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08051a">
+  <title>NextMail Data Deletion</title>
+  <style>
+    :root {
+      --ink: #f8f4ff;
+      --muted: #cfc7e8;
+      --bg: #08051a;
+      --pink: #ff3cac;
+      --purple: #7b2ff7;
+      --cyan: #22d3ee;
+      --lime: #b8ff5c;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(123, 47, 247, .42), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, .26), transparent 32%),
+        radial-gradient(circle at 50% 100%, rgba(255, 60, 172, .24), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      font-family: ui-rounded, "Segoe UI", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+
+    body { padding: clamp(1.25rem, 4vw, 3rem); }
+
+    main {
+      width: min(100%, 860px);
+      margin: 0 auto;
+    }
+
+    .card {
+      padding: clamp(1.5rem, 5vw, 3rem);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 28px;
+      background: rgba(12, 8, 32, .72);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, .45),
+        inset 0 1px 0 rgba(255, 255, 255, .14);
+    }
+
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      line-height: 1.1;
+      letter-spacing: -.025em;
+      color: #fff8ff;
+      text-shadow:
+        -2px 0 0 rgba(34, 211, 238, .75),
+        2px 0 0 rgba(255, 60, 172, .75),
+        0 0 28px rgba(123, 47, 247, .75);
+    }
+
+    h2 {
+      margin: 2rem 0 .65rem;
+      font-size: 1.25rem;
+      color: var(--cyan);
+    }
+
+    p, li { color: var(--muted); }
+
+    ol, ul {
+      margin: .5rem 0 0;
+      padding-left: 1.35rem;
+    }
+
+    li { margin: .4rem 0; }
+
+    a {
+      color: var(--lime);
+      text-underline-offset: .2em;
+    }
+
+    a:hover { color: var(--cyan); }
+
+    .note {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--pink);
+      border-radius: 12px;
+      background: rgba(255, 60, 172, .08);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <h1>NextMail Data Deletion</h1>
+
+      <p>
+        NextMail Personal and NextMail Pro, herein referred to as “NextMail,” do not store user mailbox data on a developer-operated server.
+        Account credentials and cached mailbox data are stored locally on the user’s device, while the user’s emails remain on the Nextcloud server they configured.
+      </p>
+
+      <h2>How to delete data</h2>
+      <p>To remove locally stored app data:</p>
+      <ol>
+        <li>Open NextMail.</li>
+        <li>Go to the account selector.</li>
+        <li>Choose Log out or Remove account.</li>
+        <li>To remove all remaining local app data, go to Android Settings &gt; Apps &gt; NextMail &gt; Storage &gt; Clear data.</li>
+        <li>You can also uninstall the app, which removes its local data.</li>
+      </ol>
+
+      <p class="note">
+        To delete emails and attachments stored on your Nextcloud account, delete them through your Nextcloud server or contact your Nextcloud administrator.
+      </p>
+
+      <h2>Data deleted from the app</h2>
+      <p>Removing an account or clearing app data deletes locally stored:</p>
+      <ul>
+        <li>Nextcloud server URL, login name, and app password/access credential</li>
+        <li>Cached message summaries and message bodies</li>
+        <li>Prefetched message content</li>
+        <li>Pinned/favorite cached content and attachments</li>
+        <li>Cached recipient email addresses when app data is cleared or the app is uninstalled</li>
+      </ul>
+
+      <h2>Data kept</h2>
+      <p>The following is not deleted by NextMail:</p>
+      <ul>
+        <li>Emails and attachments stored on the user’s configured Nextcloud server</li>
+        <li>Mailbox retention controlled by the user’s Nextcloud provider or administrator</li>
+      </ul>
+
+      <p>
+        NextMail has no developer-side mailbox database and does not retain user email content on developer-operated servers.
+      </p>
+
+      <p>
+        For help with data deletion questions, contact
+        <a href="mailto:ppdardev@gmail.com">ppdardev@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
