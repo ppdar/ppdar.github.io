@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08051a">
+  <title>ppdar — Coming Later</title>
+  <style>
+    :root {
+      --ink: #f8f4ff;
+      --bg: #08051a;
+      --pink: #ff3cac;
+      --purple: #7b2ff7;
+      --cyan: #22d3ee;
+      --lime: #b8ff5c;
+      --orange: #ff8a3d;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-rounded, "Segoe UI", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body { overflow: hidden; }
+
+    .scene {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      padding: 2rem;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(123, 47, 247, .55), transparent 38%),
+        radial-gradient(circle at 82% 12%, rgba(34, 211, 238, .35), transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(255, 60, 172, .35), transparent 42%),
+        var(--bg);
+    }
+
+    .aurora {
+      position: absolute;
+      inset: -35%;
+      z-index: -2;
+      background: conic-gradient(
+        from 210deg at 50% 50%,
+        var(--purple), var(--pink), var(--orange), var(--lime), var(--cyan), var(--purple)
+      );
+      filter: blur(110px) saturate(150%);
+      opacity: .34;
+      animation: spin 22s linear infinite;
+    }
+
+    .wave-field {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .wave {
+      position: absolute;
+      left: 0;
+      width: 200%;
+      will-change: transform;
+      animation: slide 14s linear infinite;
+    }
+
+    .wave svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .wave path { fill: var(--wave-color); opacity: var(--wave-opacity); }
+
+    .wave-1 {
+      --wave-color: var(--pink);
+      --wave-opacity: .58;
+      bottom: -10%;
+      height: 46%;
+      animation-duration: 13s;
+    }
+
+    .wave-2 {
+      --wave-color: var(--purple);
+      --wave-opacity: .62;
+      bottom: -4%;
+      height: 38%;
+      animation-duration: 19s;
+      animation-direction: reverse;
+    }
+
+    .wave-3 {
+      --wave-color: var(--cyan);
+      --wave-opacity: .36;
+      bottom: 7%;
+      height: 29%;
+      animation-duration: 24s;
+    }
+
+    .wave-4 {
+      --wave-color: var(--lime);
+      --wave-opacity: .22;
+      bottom: 17%;
+      height: 21%;
+      animation-duration: 30s;
+      animation-direction: reverse;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 22ch;
+      padding: clamp(1.8rem, 5vw, 3.25rem);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 28px;
+      background: rgba(12, 8, 32, .58);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, .45),
+        inset 0 1px 0 rgba(255, 255, 255, .16);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 7vw, 4.75rem);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      font-weight: 850;
+      background: linear-gradient(100deg, var(--cyan), var(--ink) 42%, var(--pink) 78%, var(--lime));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-wrap: balance;
+    }
+
+    .squiggle {
+      display: block;
+      width: min(14rem, 70%);
+      height: 1.1rem;
+      margin: 1.25rem auto 0;
+      color: var(--cyan);
+    }
+
+    @keyframes slide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      to { transform: rotate(360deg) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora, .wave { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="aurora" aria-hidden="true"></div>
+
+    <div class="wave-field" aria-hidden="true">
+      <div class="wave wave-1">
+        <svg viewBox="0 0 2000 260" preserveAspectRatio="none">
+          <path d="M0,130 C62,40 187,220 250,130 C312,40 437,220 500,130 C562,40 687,220 750,130 C812,40 937,220 1000,130 C1062,40 1187,220 1250,130 C1312,40 1437,220 1500,130 C1562,40 1687,220 1750,130 C1812,40 1937,220 2000,130 L2000,260 L0,260 Z" />
+        </svg>
+      </div>
+      <div class="wave wave-2">
+        <svg viewBox="0 0 2000 260" preserveAspectRatio="none">
+          <path d="M0,145 C62,225 187,45 250,145 C312,225 437,45 500,145 C562,225 687,45 750,145 C812,225 937,45 1000,145 C1062,225 1187,45 1250,145 C1312,225 1437,45 1500,145 C1562,225 1687,45 1750,145 C1812,225 1937,45 2000,145 L2000,260 L0,260 Z" />
+        </svg>
+      </div>
+      <div class="wave wave-3">
+        <svg viewBox="0 0 2000 260" preserveAspectRatio="none">
+          <path d="M0,120 C125,205 250,35 375,120 C500,205 625,35 750,120 C875,205 1000,35 1125,120 C1250,205 1375,35 1500,120 C1625,205 1750,35 1875,120 C1937,160 1968,180 2000,120 L2000,260 L0,260 Z" />
+        </svg>
+      </div>
+      <div class="wave wave-4">
+        <svg viewBox="0 0 2000 260" preserveAspectRatio="none">
+          <path d="M0,150 C100,80 200,220 300,150 C400,80 500,220 600,150 C700,80 800,220 900,150 C1000,80 1100,220 1200,150 C1300,80 1400,220 1500,150 C1600,80 1700,220 1800,150 C1900,80 1950,220 2000,150 L2000,260 L0,260 Z" />
+        </svg>
+      </div>
+    </div>
+
+    <section class="card">
+      <h1>Nothing to say yet, come back later</h1>
+      <svg class="squiggle" viewBox="0 0 220 18" fill="none" aria-hidden="true">
+        <path d="M2 12 C22 -2 42 20 62 12 C82 4 102 20 122 12 C142 4 162 20 182 12 C198 6 210 10 218 8" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+      </svg>
+    </section>
+  </main>
+</body>
+</html>
