@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08051a">
+  <meta name="description" content="NextMail is a private, offline-ready Android mail client for Nextcloud Mail.">
+  <title>NextMail — Mail for Nextcloud</title>
+  <style>
+    :root {
+      --ink: #f8f4ff;
+      --muted: #cfc7e8;
+      --bg: #08051a;
+      --pink: #ff3cac;
+      --purple: #7b2ff7;
+      --cyan: #22d3ee;
+      --lime: #b8ff5c;
+      --orange: #ff8a3d;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(123, 47, 247, .42), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, .26), transparent 32%),
+        radial-gradient(circle at 50% 100%, rgba(255, 60, 172, .24), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      font-family: ui-rounded, "Segoe UI", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+
+    body { padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) 3rem; }
+
+    .aurora {
+      position: fixed;
+      inset: -35%;
+      z-index: -1;
+      pointer-events: none;
+      background: conic-gradient(
+        from 210deg at 50% 50%,
+        var(--purple), var(--pink), var(--orange), var(--lime), var(--cyan), var(--purple)
+      );
+      filter: blur(130px) saturate(150%);
+      opacity: .22;
+      animation: spin 28s linear infinite;
+    }
+
+    .page {
+      width: min(100%, 1040px);
+      margin: 0 auto;
+      display: grid;
+      gap: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    .card {
+      padding: clamp(1.5rem, 5vw, 2.75rem);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 28px;
+      background: rgba(12, 8, 32, .72);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, .45),
+        inset 0 1px 0 rgba(255, 255, 255, .14);
+    }
+
+    .hero { padding: 0; overflow: hidden; }
+
+    .hero__banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1475 / 720;
+      object-fit: cover;
+      background: #120b2c;
+    }
+
+    .hero__body { padding: clamp(1.5rem, 5vw, 2.75rem); }
+
+    .eyebrow {
+      margin: 0 0 .35rem;
+      color: var(--lime);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 7vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      color: #fff8ff;
+      text-shadow:
+        -2px 0 0 rgba(34, 211, 238, .8),
+        2px 0 0 rgba(255, 60, 172, .8),
+        0 0 28px rgba(123, 47, 247, .8);
+    }
+
+    h2 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(1.5rem, 4vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      color: #fff8ff;
+    }
+
+    h3 {
+      margin: 0 0 .4rem;
+      font-size: 1.12rem;
+      color: var(--cyan);
+    }
+
+    p { color: var(--muted); }
+
+    .tagline {
+      margin: .6rem 0 1.6rem;
+      font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: .7rem 1.15rem;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 999px;
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 22px rgba(34, 211, 238, .35);
+    }
+
+    .btn--primary {
+      border-color: transparent;
+      color: #12071f;
+      background: linear-gradient(110deg, var(--lime), var(--cyan));
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .feature {
+      padding: 1.25rem 1.35rem;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .feature p { margin: 0; font-size: .96rem; }
+
+    .editions {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .edition {
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 20px;
+      background: linear-gradient(150deg, rgba(123, 47, 247, .18), rgba(255, 60, 172, .08));
+    }
+
+    .edition--pro {
+      background: linear-gradient(150deg, rgba(34, 211, 238, .18), rgba(184, 255, 92, .08));
+    }
+
+    .edition p { margin: .5rem 0 0; }
+
+    .note {
+      margin-top: 1.25rem;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--pink);
+      border-radius: 12px;
+      background: rgba(255, 60, 172, .08);
+    }
+
+    a { color: var(--lime); text-underline-offset: .2em; }
+    a:hover { color: var(--cyan); }
+
+    footer {
+      padding: 0 .5rem;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora { animation: none; }
+      .btn { transition: none; }
+      .btn:hover { transform: none; }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      to { transform: rotate(360deg) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="card hero">
+      <img
+        class="hero__banner"
+        src="../assets/nextmail-banner.png"
+        alt="NextMail app banner showing the mail interface"
+      >
+      <div class="hero__body">
+        <p class="eyebrow">Android mail client</p>
+        <h1>NextMail</h1>
+        <p class="tagline">
+          A fast, private mail experience for your Nextcloud server. Your mailbox stays on your server —
+          and your credentials stay on your device.
+        </p>
+        <nav class="actions" aria-label="Page links">
+          <a class="btn btn--primary" href="../data-deletion.html">Privacy &amp; data deletion</a>
+          <a class="btn" href="../index.html">Back home</a>
+          <a class="btn" href="mailto:ppdardev@gmail.com">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Mail the way Nextcloud stores it</h2>
+      <div class="grid">
+        <article class="feature">
+          <h3>Nextcloud Mail API</h3>
+          <p>Works directly with the Nextcloud Mail app on your own server. No developer-operated mailbox database.</p>
+        </article>
+        <article class="feature">
+          <h3>Offline-ready</h3>
+          <p>Local caching and background prefetch keep recent messages and bodies available when the network is not.</p>
+        </article>
+        <article class="feature">
+          <h3>Rich messages</h3>
+          <p>HTML viewing, attachments, threads, flags, folders, and compose — all in a native Android interface.</p>
+        </article>
+        <article class="feature">
+          <h3>Private by design</h3>
+          <p>Credentials are stored encrypted on the device. Mailbox data is never copied to a third-party service.</p>
+        </article>
+        <article class="feature">
+          <h3>Background sync</h3>
+          <p>New mail is discovered with lightweight delta sync and idle-aware background work.</p>
+        </article>
+        <article class="feature">
+          <h3>Two editions</h3>
+          <p>Personal for a single account, Pro for people who manage more than one Nextcloud mailbox.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Choose your edition</h2>
+      <div class="editions">
+        <article class="edition">
+          <h3>NextMail Personal</h3>
+          <p>One Nextcloud account, the full mail experience, and the same privacy guarantees.</p>
+        </article>
+        <article class="edition edition--pro">
+          <h3>NextMail Pro</h3>
+          <p>Multiple accounts with independent credentials and caches, switchable from one place.</p>
+        </article>
+      </div>
+      <p class="note">
+        For availability and download links, please
+        <a href="mailto:ppdardev@gmail.com">get in touch</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Your data, your rules</h2>
+      <p>
+        NextMail does not host your mail. Emails and attachments remain on the Nextcloud server you configure;
+        locally stored credentials, summaries, and cached bodies live only on your device. Logging out or
+        clearing app data removes them.
+      </p>
+      <p>
+        See the full <a href="../data-deletion.html">data deletion details</a> for what is stored and how to remove it.
+      </p>
+    </section>
+
+    <footer>
+      <p>© 2026 ppdardev · <a href="../index.html">ppdar.github.io</a></p>
+    </footer>
+  </main>
+</body>
+</html>
